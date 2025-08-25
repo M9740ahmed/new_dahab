@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dahab's Hidden Treasures</title>
+    <!-- Font Awesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-light: #1a6b8c;
+            --secondary-light: #e3b505;
+            --accent-light: #c46d5e;
+            --bg-light: #f5f5f5;
+            --text-light: #333;
+            --card-light: #fff;
+            
+            --primary-dark: #5dade2;
+            --secondary-dark: #f4d03f;
+            --accent-dark: #e67e22;
+            --bg-dark: #1a1a1a;
+            --text-dark: #f5f5f5;
+            --card-dark: #2d2d2d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        body.light-mode {
+            --primary: var(--primary-light);
+            --secondary: var(--secondary-light);
+            --accent: var(--accent-light);
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --card: var(--card-light);
+        }
+        
+        body.dark-mode {
+            --primary: var(--primary-dark);
+            --secondary: var(--secondary-dark);
+            --accent: var(--accent-dark);
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --card: var(--card-dark);
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('IMG_3321.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .header-top {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .custom-logo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        
+        nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 70px;
+            right: 70px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-toggle {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .language-toggle {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .header-content p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--text);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        
+        section {
+            margin-bottom: 80px;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        .media-grid, .landmarks-grid, .activities-grid, .posters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .card-content p {
+            margin-bottom: 20px;
+            color: var(--text);
+            opacity: 0.9;
+        }
+        
+        .card-content a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .card-content a::after {
+            content: '→';
+            margin-left: 5px;
+            transition: margin-left 0.3s;
+        }
+        
+        .card-content a:hover::after {
+            margin-left: 10px;
+        }
+        
+        .testimonials {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .testimonials h2 {
+            color: white;
+        }
+        
+        .testimonials h2::after {
+            background-color: var(--secondary);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial {
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .about-section {
+            background-color: var(--card);
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        
+        .about-section p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .posters-section {
+            margin-top: 40px;
+        }
+        
+        .poster-card {
+            background-color: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .poster-img {
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .poster-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        footer {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--text);
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .social-links a.facebook:hover {
+            background-color: #1877f2;
+        }
+        
+        .social-links a.whatsapp:hover {
+            background-color: #25d366;
+        }
+        
+        .social-links a.instagram:hover {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+        }
+        
+        .social-links a.gmail:hover {
+            background-color: #d44638;
+        }
+        
+        .social-links a.phone:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .lightbox-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-content p {
+                font-size: 1.2rem;
+            }
+            
+            .header-top {
+                top: 15px;
+                left: 15px;
+            }
+            
+            .custom-logo {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            
+            nav {
+                position: static;
+                margin-top: 80px;
+            }
+        
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            header {
+                height: auto;
+                padding: 120px 20px 80px;
+            }
+            
+            .theme-toggle, .music-toggle, .language-toggle {
+                top: 20px;
+            }
+            
+            .theme-toggle {
+                right: 120px;
+            }
+            
+            .music-toggle {
+                right: 70px;
+            }
+            
+            .language-toggle {
+                right: 20px;
+            }
+            
+            .media-grid, .landmarks-grid, .posters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .poster-img {
+                height: 300px;
+            }
+            
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 80%;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Audio element for background music -->
+    <audio id="bgMusic" loop>
+        <source src="WhatsApp Audio 2025-08-25 at 3.25.30 AM.mpeg" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Lightbox element -->
+    <div class="lightbox" id="lightbox">
+        <button class="close-lightbox" id="closeLightbox">&times;</button>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <!-- استبدل "path-to-your-logo" بمسار الشعار الخاص بك -->
+            <img  src="Logo.png" alt="Dahab Treasures Logo" class="custom-logo">
+            <div class="logo-text"></div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#photos" data-key="My Photos">My Photos</a></li>
+                <li><a href="#about" data-key="About">About</a></li>
+                <li><a href="#connect" data-key="Connect">Connect</a></li>
+            </ul>
+        </nav>
+        
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+        <button class="music-toggle" id="musicToggle">🔊</button>
+        <button class="language-toggle" id="languageToggle">عربي</button>
+        
+        <div class="header-content">
+            <h1 data-key="Dahab's Archaeological Wonders">Dahab's Archaeological Wonders</h1>
+            <p data-key="My personal exploration of Egypt's most beautiful coastal town through photography">My personal exploration of Egypt's most beautiful coastal town through photography</p>
+            <a href="#photos" class="btn" data-key="View My Photos">View My Photos</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="photos" class="container">
+            <h2 data-key="My Dahab Photography">My Dahab Photography</h2>
+            <div class="media-grid">
+                <div class="card" data-src="tall.jpg" data-caption="Tallilat Mountain">
+                    <div class="card-img">
+                        <img src="tall.jpg" alt="Tallilat Mountain">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Tallilat Mountain">Tallilat Mountain</h3>
+                        <p data-key="Tallilat Mountain in Dahab is a stunning natural spot known for its colorful rocks and breathtaking mountain views, perfect for safari trips, camping, and enjoying peaceful sunsets.">Tallilat Mountain in Dahab is a stunning natural spot known for its colorful rocks and breathtaking mountain views, perfect for safari trips, camping, and enjoying peaceful sunsets.</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-src="mmsha.webp" data-caption="Dahab Promenade">
+                    <div class="card-img">
+                        <img src="mmsha.webp" alt="Dahab Promenade">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Dahab Promenade">Dahab Promenade</h3>
+                        <p data-key="Dahab Promenade is the lively heart of the town, lined with restaurants, cafés, and shops by the sea, making it a perfect spot for strolling and enjoying the calm atmosphere.">Dahab Promenade is the lively heart of the town, lined with restaurants, cafés, and shops by the sea, making it a perfect spot for strolling and enjoying the calm atmosphere.</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-src="safari.jpg" data-caption="Safari">
+                    <div class="card-img">
+                        <img src="safari.jpg" alt="Safari">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Safari">Safari</h3>
+                        <p data-key="Safari in Dahab is a unique adventure through mountains and desert, including camel or jeep rides, camping, and enjoying the stars in the peaceful Bedouin atmosphere">Safari in Dahab is a unique adventure through mountains and desert, including camel or jeep rides, camping, and enjoying the stars in the peaceful Bedouin atmosphere</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" data-caption="Desert Landscape">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Desert Landscape">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Desert Landscapes">Desert Landscapes</h3>
+                        <p data-key="Stunning desert scenery around Dahab with its unique rock formations and golden sand dunes.">Stunning desert scenery around Dahab with its unique rock formations and golden sand dunes.</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-src="desert.jpg" data-caption="Dahab desert">
+                    <div class="card-img">
+                        <img src="desert.jpg" alt="Dahab desert ">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Dahab desert">Dahab desert</h3>
+                        <p data-key="Dahab desert is known for its serene beauty, sandy dunes, and surrounding mountains, making it a perfect spot for safari trips and camping under the starry sky.">Dahab desert is known for its serene beauty, sandy dunes, and surrounding mountains, making it a perfect spot for safari trips and camping under the starry sky.</p>
+                    </div>
+                </div>
+                
+                <div class="card" data-src="mou.jpg" data-caption="Mountain Trails">
+                    <div class="card-img">
+                        <img src="mou.jpg" alt="Mountain Trails">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-key="Mountain Trails">Mountain Trails</h3>
+                        <p data-key="Exploring the beautiful mountain trails around Dahab with breathtaking views of the Red Sea.">Exploring the beautiful mountain trails around Dahab with breathtaking views of the Red Sea.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <div class="about-section">
+                <h2 data-key="About My Project">About My Project</h2>
+                <p data-key="As an archaeology enthusiast and photographer, I've spent months documenting Dahab's rich history beyond its famous beaches. This personal project aims to showcase the archaeological treasures that make this town truly unique.">As an archaeology enthusiast and photographer, I've spent months documenting Dahab's rich history beyond its famous beaches. This personal project aims to showcase the archaeological treasures that make this town truly unique.</p>
+                <p data-key="My photography represents extensive research and exploration across multiple sites. All content is created independently - this is a passion project, not a commercial endeavor.">My photography represents extensive research and exploration across multiple sites. All content is created independently - this is a passion project, not a commercial endeavor.</p>
+                <p data-key="Through these photos, I hope to inspire others to appreciate Dahab's layered history as a crossroads of civilizations, from the Nabataeans to the Byzantines and beyond.">Through these photos, I hope to inspire others to appreciate Dahab's layered history as a crossroads of civilizations, from the Nabataeans to the Byzantines and beyond.</p>
+                
+                <div class="posters-section">
+                    <h3 data-key="My Posters">My Posters</h3>
+                    <div class="posters-grid">
+                        <div class="poster-card" data-src="بوستر1.jpg" data-caption="Poster 1">
+                            <div class="poster-img">
+                                <img src="بوستر1.jpg" alt="Poster 1">
+                            </div>
+                        </div>
+                        <div class="poster-card" data-src="بوستر2.jpg" data-caption="Poster 2">
+                            <div class="poster-img">
+                                <img src="بوستر2.jpg" alt="Poster 2">
+                            </div>
+                        </div>
+                        <div class="poster-card" data-src="بوستر3.jpg" data-caption="Poster 3">
+                            <div class="poster-img">
+                                <img src="بوستر3.jpg" alt="Poster 3">
+                            </div>
+                        </div>
+                         <div class="poster-card" data-src="بوستر4.jpg" data-caption="Poster 4">
+                            <div class="poster-img">
+                                <img src="بوستر4.jpg" alt="Poster 4">
+                            </div>
+                        </div>
+                        <div class="poster-card" data-src="بوستر5.jpg" data-caption="Poster 5">
+                            <div class="poster-img">
+                                <img src="بوستر5.jpg" alt="Poster 5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Section Added Here -->
+                <div class="video-section" style="margin-top: 50px; text-align: center;">
+                    <h3 data-key="Watch the Video">Watch the Video</h3>
+                    <p data-key="Discover more about Dahab's hidden treasures in my exclusive video presentation">Discover more about Dahab's hidden treasures in my exclusive video presentation</p>
+                    <a href="https://www.facebook.com/share/v/19k9gj6MDf/?mibextid=wwXIfr" target="_blank" class="btn video-btn" style="margin-top: 20px; background-color: var(--accent);" data-key="Click to Watch Video">Click to Watch Video</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 data-key="What Viewers Say">What Viewers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial">
+                        <p class="testimonial-text" data-key="&quot;Your photography brought Dahab's history to life in a way guidebooks never could. The detailed shots of the Nabataean port were particularly stunning!&quot;">"Your photography brought Dahab's history to life in a way guidebooks never could. The detailed shots of the Nabataean port were particularly stunning!"</p>
+                        <p class="testimonial-author" data-key="Alexandra M.">Alexandra M.</p>
+                        <p class="testimonial-role" data-key="History Student">History Student</p>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <p class="testimonial-text" data-key="&quot;The close-up shots of the Byzantine mosaics are incredible. You've captured details even most visitors don't get to see properly.&quot;">"The close-up shots of the Byzantine mosaics are incredible. You've captured details even most visitors don't get to see properly."</p>
+                        <p class="testimonial-author" data-key="David K.">David K.</p>
+                        <p class="testimonial-role" data-key="Art Historian">Art Historian</p>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <p class="testimonial-text" data-key="&quot;Your passion for Dahab's archaeology shines through in every photo. The wells system images made me appreciate Bedouin engineering like never before.&quot;">"Your passion for Dahab's archaeology shines through in every photo. The wells system images made me appreciate Bedouin engineering like never before."</p>
+                        <p class="testimonial-author" data-key="Samira N.">Samira N.</p>
+                        <p class="testimonial-role" data-key="Travel Blogger">Travel Blogger</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="connect">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 data-key="My Content">My Content</h3>
+                <ul>
+                    <li><a href="#photos" data-key="Photo Collection">Photo Collection</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 data-key="Connect With Me">Connect With Me</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/16m1G8EG1i/?mibextid=wwXIfr" class="facebook" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/01015481786" class="whatsapp" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/dahab_city__?igsh=MWEwb3BiNzJkY3Vmeg==" class="instagram" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="mailto:abdulrhmanaahmed2003@gmail.com" class="gmail" aria-label="Gmail">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+201015481786" class="phone" aria-label="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <span>abdulrhmanaahmed2003@gmail.com</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <span>+20 10 15481786</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p data-key="© 2023 Personal Archaeological Project | All content created by me">© 2023 Personal Archaeological Project | All content created by me</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or use preferred color scheme
+        const savedTheme = localStorage.getItem('theme') || 
+                          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        body.classList.add(`${savedTheme}-mode`);
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.replace('light-mode', 'dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.replace('dark-mode', 'light-mode');
+                localStorage.setItem('theme', 'light');
+            }
+            updateButtonEmoji();
+        });
+        
+        // Update button emoji based on current theme
+        function updateButtonEmoji() {
+            themeToggle.textContent = body.classList.contains('dark-mode') ? '🌞' : '🌙';
+        }
+        
+        // Initial update
+        updateButtonEmoji();
+
+        // Music control functionality
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isMusicPlaying = false;
+
+        // Try to play music automatically (may be blocked by browser)
+        document.addEventListener('DOMContentLoaded', function() {
+            bgMusic.volume = 0.3; // Set volume to 30%
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    isMusicPlaying = true;
+                    musicToggle.textContent = '🔊';
+                })
+                .catch(error => {
+                    isMusicPlaying = false;
+                    musicToggle.textContent = '🔇';
+                });
+            }
+        });
+
+        // Music toggle button
+        musicToggle.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🔇';
+            } else {
+                bgMusic.play();
+                musicToggle.textContent = '🔊';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+
+        // Pause music when tab is inactive
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                bgMusic.pause();
+            } else if (isMusicPlaying) {
+                bgMusic.play();
+            }
+        });
+
+        // Language toggle functionality
+        const languageToggle = document.getElementById('languageToggle');
+        let isArabic = false;
+
+        // Arabic translations for all text content
+        const translations = {
+            // Header
+            "Dahab's Archaeological Wonders": "عجائب دهب الأثرية",
+            "My personal exploration of Egypt's most beautiful coastal town through photography": "استكشافي الشخصي لأجمل بلدة ساحلية في مصر من خلال التصوير الفوتوغرافي",
+            "View My Photos": "عرض الصور الخاصة بي",
+            
+            // Navigation
+            "My Photos": "صوري",
+            "Landmarks": "المعالم",
+            "About": "حول",
+            "Connect": "اتصل",
+            
+            // Photos section
+            "My Dahab Photography": "تصويري الفوتوغرافي لدهب",
+            "Tallilat Mountain": "جبل الطويلات",
+            "Tallilat Mountain in Dahab is a stunning natural spot known for its colorful rocks and breathtaking mountain views, perfect for safari trips, camping, and enjoying peaceful sunsets.": "جبل الطويلات في دهب مكان طبيعي ساحر، يتميز بصخور ملونة ومناظر جبلية رائعة، وهو مقصد مثالي لرحلات السفاري والتخييم والاستمتاع بالهدوء وجمال الغروب.",
+            "Dahab Promenade": "ممشى دهب",
+            "Dahab Promenade is the lively heart of the town, lined with restaurants, cafés, and shops by the sea, making it a perfect spot for strolling and enjoying the calm atmosphere.": "ممشى دهب هو قلب المدينة النابض، مليء بالمطاعم والكافيهات والمحلات البسيطة المطلة على البحر، ويُعتبر مكان مثالي للتنزه والاستمتاع بأجواء المدينة الهادئة.",
+            "Safari": "رحلات السفاري",
+            "Safari in Dahab is a unique adventure through mountains and desert, including camel or jeep rides, camping, and enjoying the stars in the peaceful Bedouin atmosphere": "رحلات السفاري في دهب تجربة مميزة وسط الجبال والصحراء، تشمل ركوب الجمال أو السيارات الجيب، التخييم، والاستمتاع بالنجوم والهدوء البدوي.",
+            "Desert Landscapes": "مناظر صحراوية",
+            "Stunning desert scenery around Dahab with its unique rock formations and golden sand dunes.": "مناظر صحراوية مذهلة حول دهب بتكويناتها الصخرية الفريدة وكثبانها الرملية الذهبية.",
+            "Dahab desert": "صحراء دهب",
+            "Dahab desert is known for its serene beauty, sandy dunes, and surrounding mountains, making it a perfect spot for safari trips and camping under the starry sky.": "صحراء دهب تتميز بجمالها الهادئ وكثبانها الرملية والجبال المحيطة، وهي مكان مثالي لرحلات السفاري والتخييم تحت السماء المليئة بالنجوم.",
+            "Mountain Trails": "مسارات الجبال",
+            "Exploring the beautiful mountain trails around Dahab with breathtaking views of the Red Sea.": "استكشاف مسارات الجبال الجميلة حول دهب بإطلالاتها المذهلة على البحر الأحمر.",
+            
+            // Landmarks section
+            "Archaeological Landmarks": "المعالم الأثرية",
+            "Nabataean Port Ruins": "أنقاض ميناء الأنباط",
+            "1st century BCE trading port that connected Dahab to Petra. Featured in my photography above.": "ميناء تجاري من القرن الأول قبل الميلاد يربط دهب بالبترا. ظهر في صوري أعلاه.",
+            "Byzantine Church": "الكنيسة البيزنطية",
+            "6th-century church with beautiful mosaic floors. The focus of my photography collection.": "كنيسة من القرن السادس بها أرضيات فسيفساء جميلة. محور مجموعة صوري.",
+            "Ancient Wells System": "نظام الآبار القديمة",
+            "Sophisticated water collection system used by Bedouin tribes. Appears in my photography collection.": "نظام متطور لجمع المياه استخدمته قبائل البدو. يظهر في مجموعة صوري.",
+            "Ancient Rock Inscriptions": "نقوش صخرية قديمة",
+            "Historical inscriptions and petroglyphs found in the mountains surrounding Dahab.": "نقوش تاريخية ورسوم صخرية وجدت في الجبال المحيطة بدهب.",
+            "Underwater Archaeology": "الآثار تحت المائية",
+            "Remains of ancient trade vessels and underwater archaeological sites along Dahab's coast.": "بقايا سفن تجارية قديمة ومواقع أثرية تحت الماء على طول ساحل دهب.",
+            "Ottoman Fortress": "الحصن العثماني",
+            "Remains of a 16th-century Ottoman fortress that protected the coastal trade routes near Dahab.": "بقايا حصن عثماني من القرن السادس عشر كان يحمي طرق التجارة الساحلية بالقرب من دهب.",
+            
+            // About section
+            "About My Project": "نبذه عن مشروعي",
+            "My Posters": "بوستراتي",
+            "As an archaeology enthusiast and photographer, I've spent months documenting Dahab's rich history beyond its famous beaches. This personal project aims to showcase the archaeological treasures that make this town truly unique.": "كمتحمس للآثار ومصور، قضيت شهورًا في توثيق التاريخ الغني لدهب بما يتجاوز شواطئها المشهورة. يهدف هذا المشروع الشخصي إلى عرض الكنوز الأثرية التي تجعل هذه البلدة فريدة حقًا.",
+            "My photography represents extensive research and exploration across multiple sites. All content is created independently - this is a passion project, not a commercial endeavor.": "يمثل التصوير الفوتوغرافي الخاص بي بحثًا واستكشافًا مكثفين عبر مواقع متعددة. يتم إنشاء جميع المحتويات بشكل مستقل - هذا مشروع شغف وليس مسعى تجاري.",
+            "Through these photos, I hope to inspire others to appreciate Dahab's layered history as a crossroads of civilizations, from the Nabataeans to the Byzantines and beyond.": "من خلال هذه الصور، آمل أن ألهم الآخرين لتقدير التاريخ الطبقي لدهب كملتقى للحضارات، من الأنباط إلى البيزنطيين وما بعدها.",
+            
+            // Video section - New translations
+            "Watch the Video": "شاهد الفيديو",
+            "Discover more about Dahab's hidden treasures in my exclusive video presentation": "اكتشف المزيد عن كنوز دهب المخفية في عرضي الفيديوي الحصري",
+            "Click to Watch Video": "اضغط لمشاهدة الفيديو",
+            
+            // Testimonials section
+            "What Viewers Say": "ما يقوله المشاهدون",
+            "\"Your photography brought Dahab's history to life in a way guidebooks never could. The detailed shots of the Nabataean port were particularly stunning!\"": "\"أحضر تصويرك الفوتوغرافي تاريخ دهب إلى الحياة بطريقة لم تستطعها الكتب الإرشادية مطلقًا. اللقطات التفصيلية للميناء النبطي كانت مذهلة بشكل خاص!\"",
+            "Alexandra M.": "ألكسندرا م.",
+            "History Student": "طالبة تاريخ",
+            "\"The close-up shots of the Byzantine mosaics are incredible. You've captured details even most visitors don't get to see properly.\"": "\"اللقطات المقربة للفسيفساء البيزنطية لا تصدق. لقد التقطت تفاصيل لا يحظى بمشاهدتها معظم الزائرين بشكل صحيح.\"",
+            "David K.": "ديفيد ك.",
+            "Art Historian": "مؤرخ فني",
+            "\"Your passion for Dahab's archaeology shines through in every photo. The wells system images made me appreciate Bedouin engineering like never before.\"": "\"شغفك بآثار دهب يلمع في كل صورة. جعلتني صور نظام الآبار أقدر هندسة البدو كما لم يحدث من قبل.\"",
+            "Samira N.": "سميرة ن.",
+            "Travel Blogger": "مدونة سفر",
+            
+            // Footer
+            "My Content": "محتواي",
+            "Photo Collection": "مجموعة الصور",
+            "Site Guides": "أدلة الموقع",
+            "Archaeological Sites": "المواقع الأثرية",
+            "Connect With Me": "تواصل معي",
+            "© 2023 Personal Archaeological Project | All content created by me": "© 2023 مشروع الآثار الشخصي | كل المحتوى من إنشائي"
+        };
+
+        // Language toggle button
+        languageToggle.addEventListener('click', function() {
+            isArabic = !isArabic;
+            languageToggle.textContent = isArabic ? 'EN' : 'عربي';
+            translatePage(isArabic);
+        });
+
+        // Function to translate the page
+        function translatePage(toArabic) {
+            // Get all elements with data-key attribute
+            const translatableElements = document.querySelectorAll('[data-key]');
+            
+            translatableElements.forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (toArabic && translations[key]) {
+                    element.textContent = translations[key];
+                } else if (!toArabic) {
+                    // Return to original text (key is the original text)
+                    element.textContent = key;
+                }
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = toArabic ? 'ar' : 'en';
+            
+            // Update text direction
+            document.body.style.direction = toArabic ? 'rtl' : 'ltr';
+        }
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeLightbox = document.getElementById('closeLightbox');
+        
+        // Add click event to all cards with images
+        const imageCards = document.querySelectorAll('.card, .poster-card');
+        
+        imageCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const imageSrc = this.getAttribute('data-src');
+                const caption = this.getAttribute('data-caption');
+                
+                lightboxImage.src = imageSrc;
+                lightboxCaption.textContent = caption;
+                lightbox.style.display = 'flex';
+                
+                // Prevent scrolling when lightbox is open
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close lightbox
+        closeLightbox.addEventListener('click', function() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
